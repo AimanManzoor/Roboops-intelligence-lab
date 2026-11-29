@@ -153,3 +153,13 @@ python src/visualize_drift.py
 ## Limitations
 
 This is a research prototype using a limited training sample. Evaluation across independent operating conditions, verified labels, and engineering review are necessary before making operational maintenance decisions.
+## Independent Model Evaluation
+
+The Isolation Forest model is evaluated on previously
+unseen industrial robot telemetry recordings.
+
+![Independent Evaluation](docs/evaluation/independent_evaluation.png)
+
+The evaluation examines flagged observation rates and
+decision scores across different operating conditions.
+Flagged observations are not confirmed mechanical faults.
