@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>RoboOps Intelligence Lab</title>
+
+<style>
+
+body {
+    background: #0f172a;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {color: #38bdf8;}
+
+.subtitle {color: #94a3b8;}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.card, section {
+    background: #1e293b;
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.metric {
+    font-size: 32px;
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+td, th {
+    padding: 12px;
+    border-bottom: 1px solid #475569;
+    text-align: left;
+}
+
+input {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    width: 90%;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>RoboOps Intelligence Lab</h1>
+
+<p class="subtitle">
+Industrial AI | Model Observability | Operational Intelligence
+</p>
+
+<div class="cards">
+
+<div class="card">
+    <div class="metric">169,451</div>
+    Evaluated Observations
+</div>
+
+<div class="card">
+    <div class="metric">7,946</div>
+    Flagged Observations
+</div>
+
+<div class="card">
+    <div class="metric">4.69%</div>
+    Overall Flag Rate
+</div>
+
+<div class="card">
+    <div class="metric">17</div>
+    Evaluated Recordings
+</div>
+
+</div>
+
+<section>
+<h2>Model Reliability and Cost</h2>
+<img src="benchmarks/model_benchmark.png"
+     alt="Model benchmark">
+<div class="table-container">
+<table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>trees</th>
+      <th>stability</th>
+      <th>training_seconds</th>
+      <th>latency_ms</th>
+      <th>model_size_kb</th>
+      <th>average_flags</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>25</td>
+      <td>0.1635</td>
+      <td>0.0344</td>
+      <td>0.0010</td>
+      <td>339.3200</td>
+      <td>20.3333</td>
+    </tr>
+    <tr>
+      <td>50</td>
+      <td>0.1970</td>
+      <td>0.0417</td>
+      <td>0.0017</td>
+      <td>691.6081</td>
+      <td>20.6667</td>
+    </tr>
+    <tr>
+      <td>100</td>
+      <td>0.1321</td>
+      <td>0.0758</td>
+      <td>0.0033</td>
+      <td>1373.6055</td>
+      <td>17.3333</td>
+    </tr>
+    <tr>
+      <td>200</td>
+      <td>0.2092</td>
+      <td>0.1416</td>
+      <td>0.0063</td>
+      <td>2751.5280</td>
+      <td>17.6667</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Data Drift Monitoring</h2>
+<img src="drift/data_drift_heatmap.png"
+     alt="Data drift heatmap">
+</section>
+
+<section>
+<h2>Independent Evaluation</h2>
+<img src="evaluation/independent_evaluation.png"
+     alt="Independent evaluation results">
+
+<input type="text"
+       id="search"
+       placeholder="Filter telemetry recordings...">
+
+<div id="evaluation-table" class="table-container">
+<table border="1" class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>file</th>
+      <th>observations</th>
+      <th>flagged_observations</th>
+      <th>flagged_percentage</th>
+      <th>mean_decision_score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>speed005_move1_6d.txt</td>
+      <td>9971</td>
+      <td>237</td>
+      <td>2.377</td>
+      <td>0.037</td>
+    </tr>
+    <tr>
+      <td>speed010_move1_5d.txt</td>
+      <td>9971</td>
+      <td>1041</td>
+      <td>10.440</td>
+      <td>0.022</td>
+    </tr>
+    <tr>
+      <td>speed011_move1_2d.txt</td>
+      <td>9971</td>
+      <td>137</td>
+      <td>1.374</td>
+      <td>0.069</td>
+    </tr>
+    <tr>
+      <td>speed013_move1_6d.txt</td>
+      <td>9971</td>
+      <td>110</td>
+      <td>1.103</td>
+      <td>0.083</td>
+    </tr>
+    <tr>
+      <td>speed014_move1_3d.txt</td>
+      <td>9971</td>
+      <td>49</td>
+      <td>0.491</td>
+      <td>0.089</td>
+    </tr>
+    <tr>
+      <td>speed014_move2_3d.txt</td>
+      <td>9971</td>
+      <td>124</td>
+      <td>1.244</td>
+      <td>0.067</td>
+    </tr>
+    <tr>
+      <td>speed015_move1_5d.txt</td>
+      <td>9971</td>
+      <td>89</td>
+      <td>0.893</td>
+      <td>0.094</td>
+    </tr>
+    <tr>
+      <td>speed015_move2_60h.txt</td>
+      <td>9971</td>
+      <td>221</td>
+      <td>2.216</td>
+      <td>0.069</td>
+    </tr>
+    <tr>
+      <td>speed016_move1_3d.txt</td>
+      <td>9971</td>
+      <td>146</td>
+      <td>1.464</td>
+      <td>0.090</td>
+    </tr>
+    <tr>
+      <td>speed016_move2_5d.txt</td>
+      <td>9971</td>
+      <td>370</td>
+      <td>3.711</td>
+      <td>0.067</td>
+    </tr>
+    <tr>
+      <td>speed017_move1_6d.txt</td>
+      <td>9971</td>
+      <td>303</td>
+      <td>3.039</td>
+      <td>0.083</td>
+    </tr>
+    <tr>
+      <td>speed017_move2_40h.txt</td>
+      <td>9971</td>
+      <td>534</td>
+      <td>5.356</td>
+      <td>0.063</td>
+    </tr>
+    <tr>
+      <td>speed018_move1_1d.txt</td>
+      <td>9971</td>
+      <td>277</td>
+      <td>2.778</td>
+      <td>0.080</td>
+    </tr>
+    <tr>
+      <td>speed019_move1_20h.txt</td>
+      <td>9971</td>
+      <td>413</td>
+      <td>4.142</td>
+      <td>0.074</td>
+    </tr>
+    <tr>
+      <td>speed020_move1_7d.txt</td>
+      <td>9971</td>
+      <td>440</td>
+      <td>4.413</td>
+      <td>0.029</td>
+    </tr>
+    <tr>
+      <td>speed022_move1_20h.txt</td>
+      <td>9971</td>
+      <td>749</td>
+      <td>7.512</td>
+      <td>0.059</td>
+    </tr>
+    <tr>
+      <td>speed035_move1_3h.txt</td>
+      <td>9915</td>
+      <td>2706</td>
+      <td>27.292</td>
+      <td>0.015</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Explainable Diagnostics</h2>
+<img src="diagnostics/diagnostic_features.png"
+     alt="Statistical diagnostic summary">
+</section>
+
+<p>
+Research prototype for engineer-led review.
+Flagged observations are not confirmed mechanical failures.
+</p>
+
+<script>
+document.getElementById("search").addEventListener(
+    "input", function() {
+
+        const query = this.value.toLowerCase();
+
+        document.querySelectorAll(
+            "#evaluation-table tbody tr"
+        ).forEach(row => {
+            row.style.display =
+                row.textContent.toLowerCase().includes(query)
+                ? "" : "none";
+        });
+    }
+);
+</script>
+
+</body>
+</html>
