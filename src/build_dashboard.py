@@ -168,6 +168,25 @@ EVALUATION_TABLE
      alt="Statistical diagnostic summary">
 </section>
 
+<section>
+<h2>Industrial Energy Intelligence</h2>
+
+<p>
+Electrical telemetry coverage for power, voltage and current
+measurements. Coverage measures availability, not measurement
+validity or energy consumption.
+</p>
+
+<img id="energy-chart"
+     src="energy/energy_coverage.png"
+     alt="Electrical telemetry coverage"
+     onerror="this.hidden = true; document.getElementById('energy-pending').hidden = false;">
+
+<p id="energy-pending" hidden>
+Energy coverage visualization pending generation.
+</p>
+</section>
+
 <p>
 Research prototype for engineer-led review.
 Flagged observations are not confirmed mechanical failures.
