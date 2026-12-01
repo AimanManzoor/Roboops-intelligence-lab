@@ -3,7 +3,7 @@ from time import perf_counter
 
 import numpy as np
 import pandas as pd
-
+from stream_features import extract_features
 from sklearn.ensemble import IsolationForest
 from sklearn.feature_selection import VarianceThreshold
 
@@ -81,30 +81,7 @@ for _, observation in stream.iterrows():
     if len(buffer) < WINDOW:
         continue
 
-    history = np.asarray(buffer)
-
-    row = dict(zip(sensor_columns, values))
-
-    # Generate temporal features
-    for i, col in enumerate(sensor_columns):
-
-        signal = history[:, i]
-
-        row[f"{col}_mean"] = signal.mean()
-        row[f"{col}_std"] = signal.std(ddof=1)
-
-        row[f"{col}_change"] = (
-            signal[-1] - signal[-2]
-        )
-
-        row[f"{col}_rms"] = np.sqrt(
-            np.mean(signal ** 2)
-        )
-
-        row[f"{col}_range"] = (
-            signal.max() - signal.min()
-        )
-
+    row = extract_features(buffer, sensor_columns)
     X = pd.DataFrame(
         [row],
         columns=model_columns

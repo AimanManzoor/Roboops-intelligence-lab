@@ -1,4 +1,4 @@
-name: RoboOps Pipeline CI
+≈name: RoboOps Pipeline CI
 
 on:
   push:
@@ -8,7 +8,9 @@ on:
 
 permissions:
   contents: read
-
+      - name: Validate streaming feature consistency
+        run: |
+          python -m unittest discover -s tests -p "test_stream_features.py" -v
 jobs:
   pipeline-tests:
     runs-on: ubuntu-latest
