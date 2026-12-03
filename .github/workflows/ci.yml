@@ -42,3 +42,7 @@ jobs:
       - name: Validate fault tolerance
         run: |
           python -m unittest discover -s tests -p "test_fault_tolerance.py" -v
+
+      - name: Validate telemetry communication pipeline
+        run: |
+          python -m unittest discover -s tests -p "test_telemetry_bus.py" -v
