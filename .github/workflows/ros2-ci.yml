@@ -1,0 +1,48 @@
+name: RoboOps ROS 2 CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ros2/**"
+      - "tests/test_ros2_simulation.py"
+      - ".github/workflows/ros2-ci.yml"
+
+  pull_request:
+    branches: [main]
+    paths:
+      - "ros2/**"
+      - "tests/test_ros2_simulation.py"
+      - ".github/workflows/ros2-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  robotics-validation:
+
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify Docker
+        run: docker version
+
+      - name: Download ROS 2 environment
+        run: docker pull ros:jazzy-ros-base
+
+      - name: Execute ROS 2 integration tests
+        run: |
+          python -m unittest discover -s tests -p "test_ros2_simulation.py" -v
