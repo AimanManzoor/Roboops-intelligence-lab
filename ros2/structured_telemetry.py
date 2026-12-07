@@ -1,5 +1,4 @@
 import json
-import math
 import time
 
 import rclpy
@@ -7,42 +6,9 @@ import rclpy
 from rclpy.node import Node
 from rclpy.executors import SingleThreadedExecutor
 from std_msgs.msg import String
+from telemetry_contract import validate_message
 
 TOTAL_MESSAGES = 20
-
-
-def validate_message(data):
-
-    required = {
-        "message_id",
-        "source",
-        "temperature_c",
-        "humidity_pct"
-    }
-
-    if not isinstance(data, dict):
-        return False
-
-    if not required.issubset(data):
-        return False
-
-    if type(data["message_id"]) is not int:
-        return False
-
-    if data["source"] != "synthetic_sensor":
-        return False
-
-    for field in ["temperature_c", "humidity_pct"]:
-
-        value = data[field]
-
-        if type(value) not in (int, float):
-            return False
-
-        if not math.isfinite(value):
-            return False
-
-    return 0 <= data["humidity_pct"] <= 100
 
 
 class SensorPublisher(Node):
