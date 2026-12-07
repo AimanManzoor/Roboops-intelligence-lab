@@ -5,14 +5,14 @@ on:
     branches: [main]
     paths:
       - "ros2/**"
-      - "tests/test_ros2_simulation.py"
+      - "tests/test_ros2*.py"
       - ".github/workflows/ros2-ci.yml"
 
   pull_request:
     branches: [main]
     paths:
       - "ros2/**"
-      - "tests/test_ros2_simulation.py"
+      - "tests/test_ros2*.py"
       - ".github/workflows/ros2-ci.yml"
 
 permissions:
@@ -22,7 +22,6 @@ jobs:
   robotics-validation:
 
     runs-on: ubuntu-latest
-
     timeout-minutes: 10
 
     steps:
@@ -37,6 +36,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Validate telemetry data contracts
+        run: |
+          python -m unittest discover -s tests -p "test_ros2_contract.py" -v
+
       - name: Verify Docker
         run: docker version
 
@@ -46,3 +49,11 @@ jobs:
       - name: Execute ROS 2 integration tests
         run: |
           python -m unittest discover -s tests -p "test_ros2_simulation.py" -v
+
+      - name: Validate structured telemetry pipeline
+        run: |
+          docker run --rm \
+            -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
+            -v "$PWD/ros2:/workspace:ro" \
+            ros:jazzy-ros-base \
+            python3 /workspace/structured_telemetry.py
