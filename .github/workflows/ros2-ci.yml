@@ -57,3 +57,24 @@ jobs:
             -v "$PWD/ros2:/workspace:ro" \
             ros:jazzy-ros-base \
             python3 /workspace/structured_telemetry.py
+
+      - name: Validate telemetry recording and replay
+        timeout-minutes: 3
+        run: |
+          docker run --rm \
+            -e ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST \
+            -v "$PWD/ros2:/workspace:ro" \
+            ros:jazzy-ros-base \
+            bash -euc '
+              mkdir -p /bags
+              bash /workspace/record_telemetry.sh
+
+              shopt -s nullglob
+              bags=(/bags/synthetic_*)
+              if [[ ${#bags[@]} -ne 1 ]]; then
+                echo "Expected one recording, found ${#bags[@]}" >&2
+                exit 1
+              fi
+
+              python3 /workspace/replay_telemetry.py "${bags[0]}"
+            '
