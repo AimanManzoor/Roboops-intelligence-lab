@@ -48,3 +48,6 @@ jobs:
           python -m unittest discover -s tests -p "test_telemetry_bus.py" -v
       - name: Validate ONNX replay logic
         run: python -m unittest discover -s tests -p "test_onnx_replay.py" -v
+
+      - name: Validate real ONNX export and replay
+        run: python -m unittest discover -s tests -p "test_onnx_runtime_integration.py" -v
