@@ -1,4 +1,5 @@
 import json
+import os
 import time
 
 import rclpy
@@ -24,6 +25,7 @@ class SensorPublisher(Node):
         )
 
         self.count = 0
+        self.required_subscribers = 2 if os.environ.get("ROBOOPS_RECORD_BAG") == "1" else 1
 
         self.timer = self.create_timer(
             0.5,
@@ -35,7 +37,7 @@ class SensorPublisher(Node):
         if self.count >= TOTAL_MESSAGES:
             return
 
-        if self.publisher.get_subscription_count() == 0:
+        if self.publisher.get_subscription_count() < self.required_subscribers:
             return
 
         data = {
