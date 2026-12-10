@@ -113,11 +113,28 @@ def main():
 
     scored = report.loc[report["replay_label"].notna()]
     disagreements = int(scored["batch_label"].ne(scored["replay_label"]).sum())
-    print(f"Scored rows: {len(scored)}")
-    print(f"Abstained rows: {len(report) - len(scored)}")
-    print(f"Batch/replay label agreement: {(1 - disagreements / len(scored)):.2%}")
-    print(f"Single-row P95 inference: {scored['inference_ms'].quantile(0.95):.3f} ms")
+    summary = {
+        "total_rows": len(report),
+        "scored_rows": len(scored),
+        "abstained_rows": len(report) - len(scored),
+        "flagged_rows": int(scored["status"].eq("FLAGGED").sum()),
+        "scoring_coverage_pct": 100 * len(scored) / len(report),
+        "label_disagreements": disagreements,
+        "label_agreement_pct": 100 * (len(scored) - disagreements) / len(scored),
+        "single_row_inference_p50_ms": float(scored["inference_ms"].median()),
+        "single_row_inference_p95_ms": float(scored["inference_ms"].quantile(0.95)),
+        "onnxruntime_version": ort.__version__,
+    }
+    summary_path = REPORT.with_name(f"{REPORT.stem}_summary.json")
+    summary_path.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+    print(f"Scored rows: {summary['scored_rows']}")
+    print(f"Abstained rows: {summary['abstained_rows']}")
+    print(f"Scoring coverage: {summary['scoring_coverage_pct']:.2f}%")
+    print(f"Batch/replay label agreement: {summary['label_agreement_pct']:.2f}%")
+    print(f"Single-row P95 inference: {summary['single_row_inference_p95_ms']:.3f} ms")
     print(f"Report: {REPORT}")
+    print(f"Summary: {summary_path}")
     if disagreements:
         raise SystemExit(f"Parity check failed for {disagreements} scored rows.")
 
