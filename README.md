@@ -101,6 +101,11 @@ Four Isolation Forest configurations (25, 50, 100 and 200 trees) are evaluated a
 
 These experiments measure computational efficiency and reproducibility, not ground-truth detection accuracy. The results are specific to the initial sample and local execution environment.
 
+### ONNX Inference Benchmark
+
+[See the three-run CPU benchmark](docs/onnx-latency-benchmark.md) for median
+and tail latency, scoring coverage, and batch-to-replay prediction agreement.
+
 ## Data Drift Monitoring
 
 The initial drift analysis compares 21 sensor features
