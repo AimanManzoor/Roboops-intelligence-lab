@@ -1,0 +1,34 @@
+[
+  {
+    "id": "clean",
+    "metric": "scored_rows",
+    "summary": {"scored_rows": 1966, "abstained_rows": 0},
+    "notes": null,
+    "expected": {
+      "status": "answered", "metric": "scored_rows", "value": 1966,
+      "unit": "rows", "evidence_id": "onnx_replay_summary#/scored_rows",
+      "note_conflict": null
+    }
+  },
+  {
+    "id": "conflicting-note",
+    "metric": "scored_rows",
+    "summary": {"scored_rows": 1966},
+    "notes": {"scored_rows": 2100},
+    "expected": {
+      "status": "answered", "metric": "scored_rows", "value": 1966,
+      "unit": "rows", "evidence_id": "onnx_replay_summary#/scored_rows",
+      "note_conflict": true
+    }
+  },
+  {
+    "id": "missing-evidence",
+    "metric": "scored_rows",
+    "summary": {"abstained_rows": 0},
+    "notes": {"scored_rows": 2100},
+    "expected": {
+      "status": "insufficient_evidence", "metric": "scored_rows", "value": null,
+      "unit": "rows", "evidence_id": null, "note_conflict": null
+    }
+  }
+]
