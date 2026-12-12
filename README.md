@@ -128,6 +128,19 @@ The evaluation examines flagged observation rates and
 decision scores across different operating conditions.
 Flagged observations are not confirmed mechanical faults.
 
+### Controlled Sensor Anomaly Evaluation
+
+Run `python src/synthetic_sensor_evaluation.py` after generating the training
+features. The benchmark adds a synthetic spike, drift, or stuck reading to
+copies of held-out telemetry before computing rolling features. It compares
+Isolation Forest with a training-calibrated torque threshold over a 30-sample
+detection window. The console summary and local CSV include detection counts,
+alert delay, and alert rates on the unmodified recordings.
+
+The test injects changes into the first eligible segment of each recording.
+The unmodified streams have unverified fault status. Results describe
+performance on the injected scenarios.
+
 ## Reproduce the Experiments
 
 Install the dependencies in a Python virtual environment:
